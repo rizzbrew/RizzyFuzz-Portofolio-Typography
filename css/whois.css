@@ -1,0 +1,393 @@
+/* ════════
+   whois.css : "Behind the name" — foto + bio
+   ════════ */
+
+.fw-whois-section {
+  position: relative;
+  background: var(--bg-whois, var(--bg));
+  color: var(--text);
+  padding: clamp(100px, 12vw, 160px) 0 0;
+  overflow: hidden;
+  /* Isolate from about-section pin spacer */
+  z-index: 1;
+}
+
+.fw-whois-ghost {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(150px, 28vw, 420px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--text);
+  opacity: 0.025;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.fw-whois-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.fw-whois-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.fw-whois-num {
+  color: var(--text-2);
+}
+
+.fw-whois-label {
+  color: var(--text);
+}
+
+.fw-whois-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) 7fr;
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+
+/* ── foto ── */
+.fw-whois-photo {
+  position: relative;
+  margin: 0;
+  will-change: transform;
+}
+
+.fw-whois-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-card);
+}
+
+.fw-whois-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  display: block;
+  filter: contrast(1.04) saturate(0.92);
+  will-change: transform;
+}
+
+.fw-whois-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+}
+
+.fw-whois-corner--tl {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.fw-whois-corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* badge teks melingkar yang berputar pelan */
+.fw-whois-badge {
+  position: absolute;
+  right: -34px;
+  bottom: 48px;
+  width: clamp(96px, 11vw, 132px);
+  height: auto;
+  animation: whoisSpin 22s linear infinite;
+}
+
+.fw-whois-badge text {
+  font-family: var(--font-mono);
+  font-size: 8.4px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+
+.fw-whois-badge circle {
+  fill: var(--accent);
+}
+
+@keyframes whoisSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fw-whois-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+
+/* ── teks ── */
+.fw-whois-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 clamp(24px, 3vw, 40px);
+}
+
+.fw-whois-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.fw-whois-lead {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--text-2);
+  max-width: 540px;
+  margin: 0 0 clamp(28px, 3.4vw, 48px);
+}
+
+.fw-whois-facts {
+  margin: 0 0 32px;
+}
+
+.fw-whois-fact {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.fw-whois-fact:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.fw-whois-fact dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding-top: 3px;
+}
+
+.fw-whois-fact dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.fw-whois-fact dd em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.fw-whois-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fw-whois-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 190px;
+  height: 52px;
+  line-height: 1;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, gap 0.3s var(--ease-out-expo);
+}
+
+.fw-whois-btn span[aria-hidden] {
+  width: 1em;
+  text-align: center;
+  font-size: 14px;
+}
+
+.fw-whois-btn:hover {
+  background: rgba(188, 183, 242, 0.1);
+  border-color: rgba(188, 183, 242, 0.5);
+}
+
+.fw-whois-btn--primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.fw-whois-btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0b12;
+}
+
+@media (max-width: 900px) {
+  .fw-whois-inner {
+    padding: 0 24px;
+  }
+
+  .fw-whois-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .fw-whois-photo {
+    max-width: 420px;
+  }
+
+  .fw-whois-badge {
+    right: -12px;
+  }
+
+  .fw-whois-fact {
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-whois-badge {
+    animation: none;
+  }
+}
+
+
+/* ── marquee penutup section : mengisi ruang bawah, ikut kecepatan scroll ── */
+.fw-whois-marquee {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(56px, 7vw, 104px);
+  padding: clamp(20px, 2.4vw, 34px) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.fw-whois-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(36px, 5.5vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-4);
+  will-change: transform;
+}
+
+.fw-whois-marquee-track span:nth-child(4n + 1) {
+  color: var(--text);
+}
+
+.fw-whois-dot {
+  font-style: normal;
+  font-size: 0.4em;
+  color: var(--accent-2);
+}
+
+
+/* ── desktop: text column is as tall as the photo, not taller ── */
+@media (min-width: 901px) {
+  .fw-whois-grid {
+    align-items: stretch;
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  .fw-whois-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    padding-bottom: 38px;
+  }
+
+  .fw-whois-heading {
+    font-size: clamp(30px, 3.2vw, 48px);
+    margin: 0;
+  }
+
+  .fw-whois-lead {
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 520px;
+  }
+
+  .fw-whois-facts {
+    margin: 0;
+  }
+
+  .fw-whois-fact {
+    padding: 11px 0;
+    grid-template-columns: 104px 1fr;
+    gap: 20px;
+  }
+
+  .fw-whois-fact dd {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fw-whois-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .fw-whois-btn {
+    min-width: 0;
+    padding: 0 16px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+}

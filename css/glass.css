@@ -1,0 +1,139 @@
+/* ════════
+   glass.css : grid + gradient background, glassmorphism
+   - footer: kotak-kotak (grid) + gradient glow, memudar ke bawah
+   - Projects & Gallery: gradient + grid halus for section backgrounds
+   ════════ */
+
+/* ── Footer ── */
+.fw-footer {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 85% 0%, rgba(48, 41, 149, 0.42), transparent 70%),
+    radial-gradient(45% 45% at 8% 100%, rgba(145, 137, 233, 0.16), transparent 70%),
+    var(--bg-dark);
+}
+
+.fw-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(188, 183, 242, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(188, 183, 242, 0.09) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  /* grid paling jelas di kanan-atas, memudar ke kiri-bawah */
+  -webkit-mask-image: radial-gradient(90% 90% at 80% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 85%);
+  mask-image: radial-gradient(90% 90% at 80% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 85%);
+}
+
+/* ── Panggung Projects & Gallery : gradient + grid background ── */
+.fw-proj-section,
+.fw-fursona-section {
+  isolation: isolate;
+}
+
+.fw-proj-section::before,
+.fw-fursona-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 50% at 18% 30%, rgba(48, 41, 149, 0.35), transparent 70%),
+    radial-gradient(38% 45% at 86% 72%, rgba(145, 137, 233, 0.20), transparent 72%),
+    linear-gradient(rgba(188, 183, 242, 0.06) 1px, transparent 1px) 0 28px / 56px 56px,
+    linear-gradient(90deg, rgba(188, 183, 242, 0.06) 1px, transparent 1px) 28px 0 / 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
+
+/* Hero di HP: nama lebih besar supaya mengisi lebar layar */
+@media (max-width: 600px) {
+  .fw-hero-display { font-size: clamp(92px, 25vw, 132px); }
+}
+
+/* ── page hero (Projects / Gallery) : gradient + grid ── */
+.fw-page-hero { position: relative; isolation: isolate; }
+.fw-page-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: -1px; left: 50%; width: 100vw; transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 90% at 15% 0%, rgba(255, 140, 80, 0.20), transparent 65%),
+    radial-gradient(50% 80% at 90% 20%, rgba(130, 110, 255, 0.16), transparent 70%),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 56px 56px;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+@media (max-width: 900px) {
+  .fw-page-hero::before { background-size: auto, auto, 40px 40px, 40px 40px; }
+}
+
+/* ── chapter di HP : rapat, teks besar & membungkus ── */
+@media (max-width: 900px) {
+  .fw-chapter { min-height: 0; }
+  .fw-chapter-inner { padding: 40px 24px 20px; gap: 18px; }
+  .fw-chapter-display { font-size: clamp(64px, 21vw, 150px); line-height: 0.95; }
+}
+
+/* ── lightbox / preview gambar : bingkai glass, gambar besar, tombol close jelas ── */
+.fw-lightbox {
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(130, 110, 255, 0.16), transparent 70%),
+    rgba(5, 5, 9, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  padding: clamp(12px, 3vw, 40px);
+}
+.fw-lightbox-content {
+  max-width: min(96vw, 1200px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: clamp(8px, 1.2vw, 14px);
+  gap: 14px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.fw-lightbox-img {
+  max-height: 72vh;
+  max-height: 72dvh;
+  width: auto;
+  border-radius: 14px;
+  border: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+}
+.fw-lightbox-close {
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgba(10, 10, 16, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.fw-lightbox-caption { padding: 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; }
+.fw-lightbox-sub { padding: 0 12px 6px; font-size: 13px; }
+@media (max-width: 600px) {
+  .fw-lightbox-content { border-radius: 16px; max-width: 100%; }
+  .fw-lightbox-img { max-height: 62dvh; }
+}
+
+/* ── HP adjustments ── */
+@media (max-width: 900px) {
+  .fw-page-hero { padding-bottom: 48px; }
+}

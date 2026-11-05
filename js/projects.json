@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Coming Soon I",
+    "desc": "Something new is on the way. Stay tuned for upcoming updates.",
+    "tags": ["Future", "Next Projects"],
+    "url": "#",
+    "thumb": "assets/img/projects/comingsoon.png",
+    "bg": "assets/img/projects/comingsoon.png",
+    "thumbFit": "cover",
+    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+  },
+  {
+    "title": "Coming Soon II",
+    "desc": "An exciting new development is currently in the works.",
+    "tags": ["Future", "Development"],
+    "url": "#",
+    "thumb": "assets/img/projects/comingsoon.png",
+    "bg": "assets/img/projects/comingsoon.png",
+    "thumbFit": "cover",
+    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+  },
+  {
+    "title": "Coming Soon III",
+    "desc": "More details will be shared soon. Prepare for something special.",
+    "tags": ["Future", "Design"],
+    "url": "#",
+    "thumb": "assets/img/projects/comingsoon.png",
+    "bg": "assets/img/projects/comingsoon.png",
+    "thumbFit": "cover",
+    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+  }
+]

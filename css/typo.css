@@ -1,0 +1,164 @@
+/* ════════
+   typo.css : kinetic typography (dipakai js/typo.js)
+   ════════ */
+
+/* kata = satu blok, tidak boleh patah di tengah huruf */
+.ty-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* state awal DI CSS (bukan hanya di JS) supaya tidak ada "flash" sebelum tween jalan.
+   Class .ty-ch hanya dibuat oleh JS, jadi bila JS gagal teks asli tetap terlihat. */
+.ty-ch {
+  display: inline-block;
+  opacity: 0;
+}
+
+.ty-split.ty-done .ty-ch {
+  opacity: 1;
+}
+
+/* teks asli untuk screen reader */
+.ty-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* <em> bergradient (background-clip:text) + anak yang di-transform = teks hilang/berkedip
+   di Chrome/Brave. Saat dipecah, em dikembalikan ke warna solid. */
+.ty-split em,
+.fw-teaser-heading em {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent-2);
+}
+
+/* ── penekanan kata kunci : garis bawah yang digambar ── */
+.ty-mark {
+  --u: 0;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-2);
+  background-image: linear-gradient(var(--accent-2), var(--accent-2));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: calc(var(--u) * 100%) 0.055em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.04em;
+}
+
+/* ── hero : huruf punya bobot sendiri (weight field) ── */
+.fw-hero-line .ty-ch {
+  transition: none;
+}
+
+/* baris hero tidak lagi di-fade oleh CSS, hurufnya yang masuk */
+.fw-hero-section .fw-hero-line {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ── chapter : huruf masuk dari balik topeng kata ── */
+.fw-chapter-word-inner .ty-ch {
+  will-change: transform;
+}
+
+/* ── marquee kedua : sans solid, berlawanan arah dengan baris serif ──
+   (sebelumnya outline -webkit-text-stroke: pada variable font kontur yang saling tumpang
+   ikut tergambar di dalam huruf → tampak "pecah". Solid fill tidak punya masalah itu.) */
+.fw-chapter-marquee--outline {
+  background: transparent;
+  border-top: 0;
+}
+
+.fw-chapter-marquee--outline .fw-chapter-marquee-track {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(26px, 3.6vw, 52px);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(244, 239, 230, 0.34);
+}
+
+.fw-chapter-marquee--outline .fw-chapter-marquee-dot {
+  color: var(--accent);
+}
+
+.fw-chapter-marquee-track {
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-ch {
+    opacity: 1;
+  }
+}
+
+/* ── gaya selang-seling : serif miring ↔ sans tegak ↔ pill ── */
+.ty-sans {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-size: 0.86em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.ty-sans--xl { font-size: 0.8em; color: var(--text); }
+
+.ty-pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: 0.14em;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.2em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.9em 1.5em;
+  margin: 0 0.4em;
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+.fw-chapter-word--pill { display: inline-flex; align-items: center; }
+.fw-chapter-word--pill .ty-pill { font-size: clamp(11px, 1.3vw, 18px); }
+
+/* ── marquee atas : gaya selang-seling antar item (serif miring ↔ sans tebal) ── */
+.fw-chapter-marquee:not(.fw-chapter-marquee--outline) .fw-chapter-marquee-item:nth-of-type(4n+3) {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 0.82em;
+  color: rgba(244, 239, 230, 0.55);
+}
+/* marquee bawah : sans tebal ↔ serif miring */
+.fw-chapter-marquee--outline .fw-chapter-marquee-item:nth-of-type(4n+3) {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 1.25em;
+  color: rgba(244, 239, 230, 0.7);
+}

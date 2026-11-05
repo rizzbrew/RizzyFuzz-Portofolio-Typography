@@ -1,0 +1,17 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/project", "destination": "/projects.html" },
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/gallery", "destination": "/gallery.html" },
+    { "source": "/cv", "destination": "/assets/cv/cv.pdf" }
+  ],
+  "images": {
+    "sizes": [256, 384, 512, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    "domains": [],
+    "minimumCacheTTL": 60,
+    "formats": ["image/avif", "image/webp"]
+  }
+}

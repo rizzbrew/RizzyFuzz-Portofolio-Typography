@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My name is RizzyFuzz, I'm a Web Developer and I'm passionate about it.">
+  <meta name="author" content="RizzyFuzz">
+  <title>RizzyFuzz ✦ Web Developer</title>
+
+  <meta property="og:title" content="RizzyFuzz ✦ Web Developer">
+  <meta property="og:description" content="My name is RizzyFuzz, I'm a Web Developer and I'm passionate about it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.rizzy.eu.org/">
+  <meta property="og:image" content="https://www.rizzy.eu.org/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.rizzy.eu.org/assets/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+  <!-- GSAP + Lenis di head supaya tersedia sebelum JS module -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loading-sub.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/credits.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/chapter.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/whois.css">
+  <link rel="stylesheet" href="css/typo.css">
+  <link rel="stylesheet" href="css/glass.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+  <div id="fw-loader"></div>
+
+  <!-- NAV : logo + menu button -->
+  <header class="fw-nav" id="navbar">
+    <a href="#home" class="fw-nav-logo">
+      <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-nav-logo-img" />
+    </a>
+    <button type="button" class="fw-nav-menu" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-overlay"
+      aria-label="Menu">
+      <span class="fw-nav-hamburger" aria-hidden="true">
+        <span class="fw-nav-hamburger-line"></span>
+        <span class="fw-nav-hamburger-line"></span>
+        <span class="fw-nav-hamburger-line"></span>
+      </span>
+    </button>
+  </header>
+
+  <!-- FULLSCREEN MENU OVERLAY -->
+  <div class="fw-nav-overlay" id="nav-overlay" aria-hidden="true">
+    <nav class="fw-nav-overlay-inner" aria-label="Primary">
+      <div class="fw-nav-overlay-main">
+        <ol class="fw-nav-overlay-list">
+          <li><a href="#home"><span class="fw-nav-num">01</span><span class="fw-nav-text">Home</span></a></li>
+          <li><a href="#about"><span class="fw-nav-num">02</span><span class="fw-nav-text">Manifesto</span></a></li>
+          <li><a href="#whois"><span class="fw-nav-num">03</span><span class="fw-nav-text">About</span></a></li>
+          <li><a href="#skills"><span class="fw-nav-num">04</span><span class="fw-nav-text">Skills</span></a></li>
+          <li><a href="projects.html"><span class="fw-nav-num">05</span><span class="fw-nav-text">Work</span></a></li>
+          <li><a href="gallery.html"><span class="fw-nav-num">06</span><span class="fw-nav-text">Gallery</span></a>
+          </li>
+          <li><a href="#web-credits"><span class="fw-nav-num">07</span><span class="fw-nav-text">Credits</span></a></li>
+          <li><a href="#contact"><span class="fw-nav-num">08</span><span class="fw-nav-text">Contact</span></a></li>
+        </ol>
+      </div>
+
+      <div class="fw-nav-overlay-foot">
+        <span>Indonesia</span>
+        <span>© <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
+      </div>
+    </nav>
+  </div>
+
+  <!--  HERO  -->
+  <section id="home" class="fw-hero-section">
+    <div class="fw-hero-bg-text" aria-hidden="true">RIZZYFUZZ</div>
+    <div class="fw-hero-wrap">
+
+      <div class="fw-hero-top">
+        <span class="fw-hero-meta">EST <span class="fw-dynamic-year">2026</span></span>
+        <span class="fw-hero-meta">BITUNG</span>
+      </div>
+
+      <h1 class="fw-hero-display" aria-label="RIZZY FUZZ">
+        <span class="fw-hero-line">RIZZY</span>
+        <span class="fw-hero-line fw-hero-line-italic">FUZZ</span>
+        <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-hero-logo-overlay" />
+      </h1>
+
+      <div class="fw-hero-tagline">
+        <span class="fw-hero-role">Website Developer</span>
+        <p class="fw-hero-sub">
+          PRODUCED BY ENTHUSIAST
+        </p>
+      </div>
+
+      <div class="fw-hero-bottom">
+        <div class="fw-hero-status">
+          All rights reserved
+        </div>
+        <div class="fw-hero-scroll" aria-hidden="true">
+          <span>SCROLL DOWN</span>
+        </div>
+      </div>
+
+      <div class="fw-lanyard-scene" id="lanyard-scene" aria-hidden="true">
+        <svg class="fw-lanyard-svg" id="lanyard-svg" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
+          <defs>
+            <path id="l-rope-L" fill="none" stroke-linecap="butt" />
+            <path id="l-rope-R" fill="none" stroke-linecap="butt" />
+
+            <linearGradient id="l-strap-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0a0a08" />
+              <stop offset="50%" stop-color="#1f1d18" />
+              <stop offset="100%" stop-color="#0a0a08" />
+            </linearGradient>
+
+            <pattern id="l-weave" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+              <rect width="4" height="4" fill="transparent" />
+              <rect width="2" height="4" fill="rgba(255,255,255,0.05)" />
+            </pattern>
+
+            <linearGradient id="l-dring-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8e0cf" />
+              <stop offset="55%" stop-color="#a39a86" />
+              <stop offset="100%" stop-color="#4a4438" />
+            </linearGradient>
+          </defs>
+
+          <use href="#l-rope-L" stroke="rgba(0,0,0,0.22)" stroke-width="20" transform="translate(1,2)" />
+          <use href="#l-rope-L" stroke="url(#l-strap-grad)" stroke-width="18" />
+          <use href="#l-rope-L" stroke="url(#l-weave)" stroke-width="18" />
+          <text class="fw-strap-text" font-family="JetBrains Mono, monospace" font-size="6" font-weight="600"
+            fill="rgba(244,239,230,0.55)">
+            <textPath href="#l-rope-L" startOffset="0" id="lanyard-text-path">
+              RIZZYFUZZ &middot; PORTFOLIO 2026 &middot; RIZZYFUZZ &middot; PORTFOLIO 2026 &middot; RIZZYFUZZ &middot;
+              PORTFOLIO 2026 &middot; RIZZYFUZZ &middot; PORTFOLIO 2026 &middot; RIZZYFUZZ &middot; PORTFOLIO 2026
+              &middot; RIZZYFUZZ &middot; PORTFOLIO 2026 &middot;
+            </textPath>
+          </text>
+
+          <use href="#l-rope-R" stroke="rgba(0,0,0,0.22)" stroke-width="20" transform="translate(1,2)" />
+          <use href="#l-rope-R" stroke="url(#l-strap-grad)" stroke-width="18" />
+          <use href="#l-rope-R" stroke="url(#l-weave)" stroke-width="18" />
+          <text class="fw-strap-text" font-family="JetBrains Mono, monospace" font-size="6" font-weight="600"
+            fill="rgba(244,239,230,0.55)">
+            <textPath href="#l-rope-R" startOffset="0">
+              DEVELOPER &middot; INDONESIA &middot; DEVELOPER &middot; INDONESIA &middot; DEVELOPER &middot; INDONESIA
+              &middot; DEVELOPER &middot; INDONESIA &middot; DEVELOPER &middot; INDONESIA &middot; DEVELOPER &middot;
+              INDONESIA &middot;
+            </textPath>
+          </text>
+
+          <g id="l-dring">
+            <ellipse rx="13" ry="7.5" fill="none" stroke="url(#l-dring-grad)" stroke-width="3.5" />
+            <rect x="-2.5" y="5" width="5" height="11" rx="1.4" fill="url(#l-dring-grad)" stroke="rgba(0,0,0,0.4)"
+              stroke-width="0.5" />
+          </g>
+        </svg>
+
+        <div class="fw-avatar-card" id="lanyard-card">
+          <div class="fw-card-clip"></div>
+          <div class="fw-card-body">
+            <div class="fw-card-head">
+              <span class="fw-card-id">ID &middot; 001 / RF</span>
+              <span class="fw-card-year">'26</span>
+            </div>
+            <div class="fw-card-photo">
+              <img src="assets/img/logo/hero2.png" alt="" draggable="false"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%231f1d18%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23eae6dd%22 font-family=%22serif%22 font-size=%2228%22 font-weight=%22600%22%3ERF%3C/text%3E%3C/svg%3E'">
+            </div>
+            <div class="fw-card-name">RizzyFuzz</div>
+            <div class="fw-card-role">WEB DEVELOPER</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ── /HERO ── -->
+
+  <!--  ABOUT / MANIFESTO  -->
+  <section id="about" class="fw-about-section">
+    <div class="fw-about-pin" id="about-pin">
+      <span class="fw-about-ghost" id="about-ghost" aria-hidden="true">manifesto</span>
+      <div class="fw-about-stage">
+
+        <div class="fw-about-top">
+          <span class="fw-about-num">01</span>
+          <span class="fw-about-tag">Manifesto</span>
+        </div>
+
+        <p class="fw-about-manifesto" id="about-manifesto">Code and music. Both hit different when there's <em
+            class="ty-mark">no wasted notes</em>, <em class="ty-mark">no bloat</em>. Just <em class="ty-mark">the right
+            thing</em>, in the right place.</p>
+
+        <div class="fw-about-bottom">
+          <div class="fw-about-sign">
+            <span>RIZZYFUZZ NEVER DIE</span>
+          </div>
+          <div class="fw-about-cue">
+            <span>LET'S BUILD SOMETHING</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ── /ABOUT ── -->
+
+  <!--  ABOUT / WHO'S BEHIND  -->
+  <section id="whois" class="fw-whois-section">
+    <span class="fw-whois-ghost" id="whois-ghost" aria-hidden="true">WAHYU</span>
+    <div class="fw-whois-inner">
+
+      <div class="fw-whois-top">
+        <span class="fw-whois-num">01B</span>
+        <span class="fw-whois-label">Behind the name</span>
+      </div>
+
+      <div class="fw-whois-grid">
+        <figure class="fw-whois-photo" id="whois-photo">
+          <div class="fw-whois-frame">
+            <img src="assets/img/logo/hero.png" alt="Wahyu Erlangga, the developer behind RizzyFuzz" loading="lazy"
+              draggable="false">
+            <span class="fw-whois-corner fw-whois-corner--tl" aria-hidden="true"></span>
+            <span class="fw-whois-corner fw-whois-corner--br" aria-hidden="true"></span>
+          </div>
+          <svg class="fw-whois-badge" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="whois-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+            </defs>
+            <text>
+              <textPath href="#whois-circle" textLength="282" lengthAdjust="spacing">WEB DEVELOPER &#10038; WHATSAPP
+                AUTOMATION
+                &#10038; UI &#10038;</textPath>
+            </text>
+            <circle cx="60" cy="60" r="4" />
+          </svg>
+          <figcaption>
+            <span>FIG. 01</span>
+            <span>WAHYU ERLANGGA &middot; BITUNG</span>
+          </figcaption>
+        </figure>
+
+        <div class="fw-whois-copy">
+          <h2 class="fw-whois-heading" data-ty="up" data-ty-unit="words" data-ty-stagger="0.09">
+            Behind RizzyFuzz is Wahyu <em>Erlangga.</em>
+          </h2>
+
+          <p class="fw-whois-lead">
+            Web developer from Bitung, North Sulawesi. I build WhatsApp Automation, editorial websites and
+            the small tools around them, and I care about music as much as I care about code.
+          </p>
+
+          <dl class="fw-whois-facts">
+            <div class="fw-whois-fact">
+              <dt>Based in</dt>
+              <dd>Bitung, North Sulawesi, Indonesia</dd>
+            </div>
+            <div class="fw-whois-fact">
+              <dt>Studied</dt>
+              <dd>Computer &amp; Telecom Network Engineering, SMK Negeri 2 Bitung</dd>
+            </div>
+            <div class="fw-whois-fact">
+              <dt>Builds</dt>
+              <dd>WhatsApp Automation on Baileys, web interfaces, UI direction</dd>
+            </div>
+            <div class="fw-whois-fact">
+              <dt>Also</dt>
+              <dd>Artist &amp; Repertoire in music tech, Meluna Media</dd>
+            </div>
+          </dl>
+
+          <div class="fw-whois-actions">
+            <a class="fw-whois-btn fw-whois-btn--primary" href="assets/cv/cv.pdf" download="RizzyFuzz_CV.pdf">
+              <span>Download CV</span><span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="fw-whois-btn" href="#contact">
+              <span>Contact Me</span><span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fw-whois-marquee" aria-hidden="true">
+      <div class="fw-whois-marquee-track" id="whois-marquee">
+        <span>Code</span><span class="fw-whois-dot">&#10038;</span>
+        <span>Music</span><span class="fw-whois-dot">&#10038;</span>
+        <span>WhatsApp Automation</span><span class="fw-whois-dot">&#10038;</span>
+        <span>Interfaces</span><span class="fw-whois-dot">&#10038;</span>
+        <span>Bitung</span><span class="fw-whois-dot">&#10038;</span>
+      </div>
+    </div>
+  </section>
+  <!-- ── /WHO'S BEHIND ── -->
+
+  <!--  SKILLS  -->
+  <section id="skills" class="fw-skills-section">
+    <div class="fw-skills-pin" id="skills-pin">
+      <div class="fw-skills-frame">
+
+        <div class="fw-skills-top">
+          <span class="fw-skills-num">02</span>
+          <span class="fw-skills-label">Stack &amp; Skills</span>
+        </div>
+
+        <div class="fw-skills-track-wrap">
+          <div class="fw-skills-track" id="skills-track">
+            <article class="fw-plate">
+              <header class="fw-plate-head">
+                <span class="fw-plate-num">01</span>
+                <span class="fw-plate-meta">Specialty</span>
+              </header>
+              <h3 class="fw-plate-title">WhatsApp<br><em>Automation</em></h3>
+              <p class="fw-plate-desc">
+                Modular plugin systems with multi-session handling, custom
+                command pipelines, and auto-reconnect, built on Baileys.
+              </p>
+              <ul class="fw-plate-tools">
+                <li>Baileys</li>
+                <li>Plugin System</li>
+                <li>SQLite Database</li>
+              </ul>
+            </article>
+
+            <article class="fw-plate">
+              <header class="fw-plate-head">
+                <span class="fw-plate-num">02</span>
+                <span class="fw-plate-meta">Frontend</span>
+              </header>
+              <h3 class="fw-plate-title">Website<br><em>Interface</em></h3>
+              <p class="fw-plate-desc">
+                Semantic markup, modern CSS layout, scroll-driven motion with
+                GSAP and Lenis, vanilla JS architecture, accessible UX.
+              </p>
+              <ul class="fw-plate-tools">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>GSAP</li>
+                <li>Lenis</li>
+              </ul>
+            </article>
+
+            <article class="fw-plate">
+              <header class="fw-plate-head">
+                <span class="fw-plate-num">03</span>
+                <span class="fw-plate-meta">Design</span>
+              </header>
+              <h3 class="fw-plate-title">UI/UX<br><em>Direction</em></h3>
+              <p class="fw-plate-desc">
+                Editorial layouts, type systems, motion direction,
+                and interaction design that respects the content first.
+              </p>
+              <ul class="fw-plate-tools">
+                <li>Figma</li>
+                <li>Type Systems</li>
+                <li>Motion</li>
+                <li>Layout</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="fw-skills-bottom">
+          <span>Scroll</span>
+          <span class="fw-skills-arrow" aria-hidden="true">&rarr;</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ── /SKILLS ── -->
+
+  <!--  TIMELINE  -->
+  <section id="timeline" class="fw-timeline-section">
+    <div class="fw-timeline-pin">
+
+      <div class="fw-timeline-top">
+        <span class="fw-timeline-num">03</span>
+        <span class="fw-timeline-label">Experience</span>
+      </div>
+
+      <div class="fw-timeline-grid">
+
+        <!-- Sticky Left Column -->
+        <div class="fw-timeline-left">
+          <h2 class="fw-timeline-heading" data-ty="left" data-ty-unit="words">
+            My <em>journey</em><br>so far.
+          </h2>
+          <p class="fw-timeline-sub">
+            A comprehensive look at my professional background, academic foundation, and technical achievements.
+          </p>
+        </div>
+
+        <!-- Scrolling Right Column -->
+        <div class="fw-timeline-right">
+          <div class="fw-timeline-line-track">
+            <div class="fw-timeline-line-active"></div>
+          </div>
+
+          <div class="fw-timeline-list">
+
+            <!-- Item 1: Manpower Cleaning Service -->
+            <div class="fw-timeline-item">
+              <span class="fw-timeline-dot"></span>
+              <div class="fw-timeline-item-meta">
+                <span class="fw-timeline-item-year">2026 - Present</span>
+                <span class="fw-timeline-item-cat">Work &middot; Service</span>
+              </div>
+              <h3 class="fw-timeline-item-title">Manpower Cleaning Service</h3>
+              <div class="fw-timeline-item-sub">PT. Indonesia Partner Solution &middot; Mie Gacoan
+              </div>
+              <p class="fw-timeline-item-desc">
+                Assigned on-site at Mie Gacoan Babe Palar Bitung, executing professional manpower cleaning and facility
+                maintenance, ensuring strict hygiene and sanitation standards across dining and service areas, and
+                collaborating closely with store staff to deliver a clean and welcoming customer experience.
+              </p>
+              <div class="fw-timeline-tags">
+                <span class="fw-timeline-tag">Facility Maintenance</span>
+                <span class="fw-timeline-tag">Hygiene Standards</span>
+                <span class="fw-timeline-tag">Sanitation Protocols</span>
+                <span class="fw-timeline-tag">Team Coordination</span>
+                <span class="fw-timeline-tag">Service Quality</span>
+              </div>
+            </div>
+
+            <!-- Item 2: Admin Site & Logistik -->
+            <div class="fw-timeline-item">
+              <span class="fw-timeline-dot"></span>
+              <div class="fw-timeline-item-meta">
+                <span class="fw-timeline-item-year">2025 - 2026</span>
+                <span class="fw-timeline-item-cat">Internship &middot; Administration</span>
+              </div>
+              <h3 class="fw-timeline-item-title">Admin Site &amp; Logistics</h3>
+              <div class="fw-timeline-item-sub">PT. Berkah Industri Mesin Angkat &middot; Indonesia</div>
+              <p class="fw-timeline-item-desc">
+                Maintained accurate logistic administration records and documentation, utilized office management
+                software to streamline project tracking, and resolved operational issues with tactical and effective
+                solutions.
+              </p>
+              <div class="fw-timeline-tags">
+                <span class="fw-timeline-tag">Logistics</span>
+                <span class="fw-timeline-tag">Document Control</span>
+                <span class="fw-timeline-tag">Office Suite</span>
+                <span class="fw-timeline-tag">Management</span>
+              </div>
+
+              <!-- Interactive Certificate Card -->
+              <div class="fw-timeline-cert-card" aria-label="View Internship Certificate">
+                <img src="assets/img/projects/internship_cert.png" alt="Certificate Thumbnail"
+                  class="fw-timeline-cert-thumb">
+                <div class="fw-timeline-cert-info">
+                  <span class="fw-timeline-cert-title">Internship Completion Certificate</span>
+                  <span class="fw-timeline-cert-action">
+                    <span>View Certificate</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: A&R -->
+            <div class="fw-timeline-item">
+              <span class="fw-timeline-dot"></span>
+              <div class="fw-timeline-item-meta">
+                <span class="fw-timeline-item-year">2024 - 2026</span>
+                <span class="fw-timeline-item-cat">Work &middot; Music Tech</span>
+              </div>
+              <h3 class="fw-timeline-item-title">Artist &amp; Repertoire (A&amp;R)</h3>
+              <div class="fw-timeline-item-sub">PT. Meluna Media Kreativitas Indonesia</div>
+              <p class="fw-timeline-item-desc">
+                Conducted music market research to identify rising trends, actively collaborated with producers and
+                songwriters to produce high-quality music content, and bridged clear communication between artists and
+                the music label.
+              </p>
+              <div class="fw-timeline-tags">
+                <span class="fw-timeline-tag">Market Research</span>
+                <span class="fw-timeline-tag">Label Relations</span>
+                <span class="fw-timeline-tag">Collaboration</span>
+                <span class="fw-timeline-tag">Music Production</span>
+              </div>
+            </div>
+
+            <!-- Item 4: Education -->
+            <div class="fw-timeline-item">
+              <span class="fw-timeline-dot"></span>
+              <div class="fw-timeline-item-meta">
+                <span class="fw-timeline-item-year">2023 - 2026</span>
+                <span class="fw-timeline-item-cat">Education &middot; High School</span>
+              </div>
+              <h3 class="fw-timeline-item-title">Computer &amp; Telecom Network Engineering</h3>
+              <div class="fw-timeline-item-sub">SMK Negeri 2 Bitung &middot; Indonesia</div>
+              <p class="fw-timeline-item-desc">
+                Completed formal vocational education specializing in server administration, fundamental computer
+                network infrastructure (routing &amp; switching), telecommunications, basic web programming, and IT
+                support.
+              </p>
+              <div class="fw-timeline-tags">
+                <span class="fw-timeline-tag">Networking</span>
+                <span class="fw-timeline-tag">Telecom</span>
+                <span class="fw-timeline-tag">Server Admin</span>
+                <span class="fw-timeline-tag">IT Support</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ── /TIMELINE ── -->
+
+  <!--  PROJECTS TEASER  -->
+  <section id="projects" class="fw-teaser-section">
+    <div class="fw-teaser-bg-num" aria-hidden="true">04</div>
+    <div class="fw-teaser-inner">
+      <div class="fw-teaser-meta">
+        <span class="fw-teaser-num">04</span>
+        <span class="fw-teaser-label">Selected Work</span>
+      </div>
+      <h2 class="fw-teaser-heading" data-ty="alt">
+        <span class="fw-teaser-heading-line" data-ty-line>See what</span>
+        <span class="fw-teaser-heading-line" data-ty-line>I've <em>built.</em></span>
+      </h2>
+      <p class="fw-teaser-desc">
+        From WhatsApp Automation and web apps to editorial sites<br>
+        explore the full project archive.
+      </p>
+      <a href="projects.html" class="fw-teaser-cta">
+        <span>View All Projects</span>
+        <span class="fw-teaser-cta-arrow">&rarr;</span>
+      </a>
+    </div>
+  </section>
+  <!-- ── /PROJECTS TEASER ── -->
+
+  <!--  GALLERY TEASER  -->
+  <section id="fursona-gallery" class="fw-teaser-section">
+    <div class="fw-teaser-bg-num" aria-hidden="true">05</div>
+    <div class="fw-teaser-inner">
+      <div class="fw-teaser-meta">
+        <span class="fw-teaser-num">05</span>
+        <span class="fw-teaser-label">Fursona Gallery</span>
+      </div>
+      <h2 class="fw-teaser-heading" data-ty="alt">
+        <span class="fw-teaser-heading-line" data-ty-line>Art by the</span>
+        <span class="fw-teaser-heading-line" data-ty-line><em>community.</em></span>
+      </h2>
+      <p class="fw-teaser-desc">
+        Commissioned artworks of my fursona character,<br>
+        created by talented artists.
+      </p>
+      <a href="gallery.html" class="fw-teaser-cta">
+        <span>View Gallery</span>
+        <span class="fw-teaser-cta-arrow">&rarr;</span>
+      </a>
+    </div>
+  </section>
+  <!-- ── /GALLERY TEASER ── -->
+
+  <!--  WEB CREDITS  -->
+  <section id="web-credits" class="fw-credits-section">
+    <!-- Scene gets injected here by credits.js -->
+  </section>
+  <!-- ── /WEB CREDITS ── -->
+
+  <!--  STATS  -->
+  <section id="stats" class="fw-stats-section">
+    <div class="fw-stats-inner">
+
+      <div class="fw-stats-top">
+        <span class="fw-stats-num">07</span>
+        <span class="fw-stats-label">Practice</span>
+      </div>
+
+      <h2 class="fw-stats-heading" data-ty="flip" data-ty-unit="words">
+        Four years of shipping. <em>Counted</em>, not estimated.
+      </h2>
+
+      <div class="fw-stats-grid">
+        <div class="fw-stat">
+          <div class="fw-stat-content">
+            <div class="fw-stat-value">
+              <span class="fw-stat-value-num" data-target="4">0</span>
+            </div>
+            <div class="fw-stat-label">Years building</div>
+          </div>
+        </div>
+        <div class="fw-stat">
+          <div class="fw-stat-content">
+            <div class="fw-stat-value">
+              <span class="fw-stat-value-num" data-target="5">0</span>
+            </div>
+            <div class="fw-stat-label">Projects shipped</div>
+          </div>
+        </div>
+        <div class="fw-stat">
+          <div class="fw-stat-content">
+            <div class="fw-stat-value">
+              <span class="fw-stat-value-num" data-target="10">0</span>
+              <span class="fw-stat-value-suffix">+</span>
+            </div>
+            <div class="fw-stat-label">Tech stack</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ── /STATS ── -->
+
+  <!--  NOW  -->
+  <section id="now" class="fw-now-section">
+    <div class="fw-now-inner">
+
+      <div class="fw-now-top">
+        <span class="fw-now-num">08</span>
+        <span class="fw-now-label">Snapshot</span>
+      </div>
+
+      <div class="fw-now-left">
+        <h2 class="fw-now-heading" data-ty="down" data-ty-unit="words">
+          What I'm <em>doing</em> right now?
+        </h2>
+        <div class="fw-now-status">
+          <span>Updated Oct 2026</span>
+        </div>
+      </div>
+
+      <ul class="fw-now-list">
+        <li class="fw-now-item">
+          <span class="fw-now-item-label">Building</span>
+          <div class="fw-now-item-body">
+            <span class="fw-now-item-title">Karl Socket <em>Whatsapp Automation</em></span>
+            <span class="fw-now-item-meta">Object based plugin system with native flow validation pipeline.</span>
+          </div>
+        </li>
+        <li class="fw-now-item">
+          <span class="fw-now-item-label">Learning</span>
+          <div class="fw-now-item-body">
+            <span class="fw-now-item-title">Advanced TypeScript</span>
+            <span class="fw-now-item-meta">Generics, conditional types, and clean DX for plugin authors.</span>
+          </div>
+        </li>
+        <li class="fw-now-item">
+          <span class="fw-now-item-label">Reading</span>
+          <div class="fw-now-item-body">
+            <span class="fw-now-item-title">A Philosophy of Software Design</span>
+            <span class="fw-now-item-meta">Ousterhout. Deep modules, shallow interfaces.</span>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+  <!-- ── /NOW ── -->
+
+  <!--  CHAPTER BREAK  -->
+  <section class="fw-chapter" id="chapter-break" aria-label="Chapter break">
+    <div class="fw-chapter-inner">
+      <div class="fw-chapter-meta">
+        <span class="fw-chapter-meta-num">09</span>
+        <span class="fw-chapter-meta-label">Chapter break</span>
+      </div>
+      <h2 class="fw-chapter-display">
+        <span class="fw-chapter-word"><span class="fw-chapter-word-inner">Let's</span></span>
+        <span class="fw-chapter-word"><span class="fw-chapter-word-inner"><em>talk.</em></span></span>
+      </h2>
+    </div>
+
+    <div class="fw-chapter-marquee" aria-hidden="true">
+      <div class="fw-chapter-marquee-track" id="chapter-marquee">
+        <!-- duplicated by JS for seamless loop -->
+        <span class="fw-chapter-marquee-item">RIZZYFUZZ</span>
+        <span class="fw-chapter-marquee-dot">&bull;</span>
+        <span class="fw-chapter-marquee-item">PORTFOLIO <span class="fw-dynamic-year">2026</span></span>
+        <span class="fw-chapter-marquee-dot">&bull;</span>
+        <span class="fw-chapter-marquee-item">AVAILABLE FOR SELECT WORK</span>
+        <span class="fw-chapter-marquee-dot">&bull;</span>
+        <span class="fw-chapter-marquee-item">BITUNG, NORTH SULAWESI, INDONESIA</span>
+        <span class="fw-chapter-marquee-dot">&bull;</span>
+      </div>
+    </div>
+    <div class="fw-chapter-marquee fw-chapter-marquee--outline" aria-hidden="true">
+      <div class="fw-chapter-marquee-track" id="chapter-marquee-2">
+        <span class="fw-chapter-marquee-item">WEB DEVELOPER</span>
+        <span class="fw-chapter-marquee-dot">&#10038;</span>
+        <span class="fw-chapter-marquee-item">WHATSAPP AUTOMATION</span>
+        <span class="fw-chapter-marquee-dot">&#10038;</span>
+        <span class="fw-chapter-marquee-item">UI DIRECTION</span>
+        <span class="fw-chapter-marquee-dot">&#10038;</span>
+        <span class="fw-chapter-marquee-item">MOTION</span>
+        <span class="fw-chapter-marquee-dot">&#10038;</span>
+      </div>
+    </div>
+  </section>
+  <!-- ── /CHAPTER BREAK ── -->
+
+  <!--  CONTACT  -->
+  <section id="contact" class="fw-contact-section">
+    <div class="fw-contact-pin">
+
+      <div class="fw-contact-meta">
+        <span class="fw-contact-meta-num">10</span>
+        <span class="fw-contact-meta-label">Contact</span>
+      </div>
+
+      <div class="fw-contact-body">
+        <h2 class="fw-contact-display" data-ty="up" data-ty-dur="1.05" data-ty-stagger="0.035">
+          <span class="fw-contact-display-line" data-ty-line>Let's build</span>
+          <span class="fw-contact-display-line" data-ty-line><em>something</em></span>
+          <span class="fw-contact-display-line" data-ty-line>that ships.</span>
+        </h2>
+        <p class="fw-contact-intro">
+          Need a website, landing page, or a WhatsApp Automation?<br>
+          Connect with me anywhere below.
+        </p>
+      </div>
+
+      <ul class="fw-contact-channels">
+        <li>
+          <a class="fw-contact-row" href="mailto:rizzowohq@gmail.com">
+            <span class="fw-contact-row-num">01</span>
+            <span class="fw-contact-row-label">Email</span>
+            <span class="fw-contact-row-value">rizzowohq@gmail.com</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="https://github.com/rizzbrew" target="_blank" rel="noopener">
+            <span class="fw-contact-row-num">02</span>
+            <span class="fw-contact-row-label">GitHub</span>
+            <span class="fw-contact-row-value">rizzbrew</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="https://www.instagram.com/rizzbrew_/" target="_blank" rel="noopener">
+            <span class="fw-contact-row-num">03</span>
+            <span class="fw-contact-row-label">Instagram</span>
+            <span class="fw-contact-row-value">@rizzbrew_</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="https://wa.me/6289505648501" target="_blank" rel="noopener">
+            <span class="fw-contact-row-num">04</span>
+            <span class="fw-contact-row-label">WhatsApp</span>
+            <span class="fw-contact-row-value">+62 895-0564-8501</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="fw-contact-foot">
+        <span>Bitung, Indonesia</span>
+        <span>Open to collab</span>
+      </div>
+
+    </div>
+  </section>
+  <!-- ── /CONTACT ── -->
+
+  <!-- FOOTER -->
+  <footer class="fw-footer" id="footer">
+    <div class="fw-footer-inner">
+
+      <div class="fw-footer-grid">
+
+        <!-- Left column -->
+        <div class="fw-footer-left">
+          <a href="#home" class="fw-footer-logo">
+            <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-footer-logo-img" />
+          </a>
+
+          <div class="fw-footer-tagline">
+            PRODUCED BY <span class="fw-footer-tagline-emphasis">ENTHUSIAST</span>
+          </div>
+          <p class="fw-footer-desc">
+            Crafting websites and digital tools from Bitung, North Sulawesi.
+          </p>
+
+          <div class="fw-footer-social-section">
+            <span class="fw-footer-social-label">CONNECT WITH US</span>
+            <div class="fw-footer-social-icons">
+              <a href="mailto:rizzowohq@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              <a href="https://github.com/rizzbrew" target="_blank" rel="noopener" aria-label="GitHub"><i
+                  class="fab fa-github"></i></a>
+              <a href="https://www.instagram.com/rizzbrew_/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                  class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/6289505648501" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                  class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right columns -->
+        <nav class="fw-footer-col" aria-label="Sitemap">
+          <span class="fw-footer-col-title">SITEMAP</span>
+          <a href="#home">Home</a>
+          <a href="#about">Manifesto</a>
+          <a href="#whois">About</a>
+          <a href="#skills">Skills</a>
+          <a href="projects.html">Work</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="#web-credits">Credits</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="fw-footer-col">
+          <span class="fw-footer-col-title">CONNECT</span>
+          <a href="mailto:rizzowohq@gmail.com">Email</a>
+          <a href="https://github.com/rizzbrew" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/rizzbrew_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/6289505648501" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+
+      </div>
+
+      <div class="fw-footer-bottom-row">
+        <span>© <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
+        <span>Built In <strong>Indonesia</strong></span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR CERTIFICATES -->
+  <div class="fw-lightbox" id="fw-lightbox" aria-hidden="true" role="dialog" aria-label="Certificate Image Lightbox">
+    <div class="fw-lightbox-content">
+      <button class="fw-lightbox-close" aria-label="Close lightbox">&times;</button>
+      <img src="assets/img/projects/internship_cert.png" alt="Internship Certificate of RizzyFuzz"
+        class="fw-lightbox-img">
+      <span class="fw-lightbox-caption">Internship Completion Certificate &middot; PT. Berkah Industri Mesin
+        Angkat</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

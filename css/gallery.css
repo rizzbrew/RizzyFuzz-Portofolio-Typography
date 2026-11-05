@@ -1,0 +1,239 @@
+/* ════════
+   gallery.css : Fursona Art Gallery — folder/grid style
+   Thumbnails in a responsive masonry-like grid.
+   Click a card → lightbox with full image + details.
+   ════════ */
+
+.fw-fursona-section {
+  padding: clamp(48px, 6vw, 88px) 0 clamp(72px, 9vw, 120px);
+  background: var(--bg-projects);
+  color: var(--text);
+  position: relative;
+}
+
+/* ── Grid container ── */
+.fw-gal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ── Individual gallery card (folder style) ── */
+.fw-gal-folder {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(188, 183, 242, 0.18);
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+}
+
+.fw-gal-folder:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.6),
+              0 0 0 1px rgba(188, 183, 242, 0.22);
+  border-color: rgba(188, 183, 242, 0.35);
+}
+
+/* ── Thumbnail ── */
+.fw-gal-folder-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-1);
+}
+
+.fw-gal-folder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
+}
+
+.fw-gal-folder:hover .fw-gal-folder-img {
+  transform: scale(1.06);
+}
+
+/* ── Overlay on hover ── */
+.fw-gal-folder-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(10, 10, 15, 0.92) 0%,
+    rgba(10, 10, 15, 0.3) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.fw-gal-folder:hover .fw-gal-folder-overlay {
+  opacity: 1;
+}
+
+.fw-gal-folder-overlay-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fw-gal-folder-overlay-text i {
+  font-size: 12px;
+}
+
+/* ── Card info (below thumb) ── */
+.fw-gal-folder-info {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fw-gal-folder-artist {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.fw-gal-folder-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.fw-gal-folder-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+/* ── Number badge ── */
+.fw-gal-folder-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(10, 10, 15, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: 99px;
+}
+
+/* ════════
+   RESPONSIVE
+   ════════ */
+@media (max-width: 1100px) {
+  .fw-gal-grid {
+    padding: 0 40px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fw-fursona-section {
+    padding: 40px 0 56px;
+  }
+
+  .fw-gal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .fw-gal-folder-info {
+    padding: 14px 16px 16px;
+  }
+
+  .fw-gal-folder-title {
+    font-size: 18px;
+  }
+
+  .fw-gal-folder-desc {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fw-fursona-section {
+    padding: 32px 0 44px;
+  }
+
+  .fw-gal-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .fw-gal-folder-thumb {
+    aspect-ratio: 3 / 4;
+  }
+
+  .fw-gal-folder-info {
+    padding: 10px 12px 14px;
+    gap: 4px;
+  }
+
+  .fw-gal-folder-title {
+    font-size: 14px;
+  }
+
+  .fw-gal-folder-desc {
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  .fw-gal-folder-artist {
+    font-size: 9px;
+  }
+
+  .fw-gal-folder-num {
+    font-size: 9px;
+    padding: 4px 8px;
+    top: 10px;
+    left: 10px;
+  }
+}

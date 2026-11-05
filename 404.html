@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="404 — Page Not Found · RizzyFuzz">
+  <meta name="author" content="RizzyFuzz">
+  <title>404 — Page Not Found ✦ RizzyFuzz</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/typo.css">
+  <link rel="stylesheet" href="css/404.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="fw-404-body">
+
+  <!-- Ambient Depth & Grid Background -->
+  <div class="fw-404-bg" aria-hidden="true">
+    <div class="fw-404-grid-lines"></div>
+    <div class="fw-404-glow-1"></div>
+    <div class="fw-404-glow-2"></div>
+    <div class="fw-404-ghost-text">DISCONNECTED</div>
+  </div>
+
+  <!-- Header -->
+  <header class="fw-404-header">
+    <a href="index.html" class="fw-404-logo" aria-label="RizzyFuzz Home">
+      <img src="assets/img/logo/logo.png" alt="RizzyFuzz" />
+    </a>
+    <div class="fw-404-status">
+      <span class="fw-404-status-dot" aria-hidden="true"></span>
+      <span>Status · 404_Lost</span>
+    </div>
+  </header>
+
+  <!-- Main Motion Graphic Stage -->
+  <main class="fw-404-stage">
+    
+    <div class="fw-404-num-wrap" aria-label="404">
+      <h1 class="fw-404-num">
+        <span>4</span>
+        <span>0</span>
+        <span>4</span>
+      </h1>
+    </div>
+
+    <h2 class="fw-404-lead">
+      Looks like you've drifted into the <em>void.</em>
+    </h2>
+
+    <p class="fw-404-desc">
+      The coordinates you requested do not exist in this realm or have been refactored into oblivion.
+    </p>
+
+    <div class="fw-404-chips">
+      <div class="fw-404-chip">SIGNAL: <span>OFFLINE</span></div>
+      <div class="fw-404-chip">DESTINATION: <span>UNDEFINED</span></div>
+      <div class="fw-404-chip">NODE: <span>BITUNG_ID</span></div>
+    </div>
+
+    <div class="fw-404-actions">
+      <a href="index.html" class="fw-404-btn fw-404-btn--primary">
+        <span>Back to Home</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a href="projects.html" class="fw-404-btn">
+        <span>View Work</span>
+        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+      <a href="gallery.html" class="fw-404-btn">
+        <span>Art Gallery</span>
+        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="fw-404-footer">
+    <span>© <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
+    <span>Editorial Kinetic Engine · Bang Motion</span>
+  </footer>
+
+  <script type="module" src="js/404.js"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "RizzyFuzz",
+    "role": "DEVELOPER",
+    "desc": "Core website development architect.",
+    "img": "assets/img/credits/rizzy.jpg",
+    "socials": {
+      "Instagram": "https://www.instagram.com/rizzbrew",
+      "Twitter": "https://x.com/rizzlogy_"
+    }
+  },
+  {
+    "name": "Frezza Awoo",
+    "role": "ARTIST",
+    "desc": "Fursona character illustrator, logo assets designer, and overall creative art director.",
+    "img": "assets/img/credits/frezza.jpg",
+    "socials": {
+      "Instagram": "https://www.instagram.com/naga_kelainan",
+      "Twitter": "https://x.com/Vallanite"
+    }
+  }
+]
