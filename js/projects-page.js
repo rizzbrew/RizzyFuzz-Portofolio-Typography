@@ -3,21 +3,15 @@
  * Lightweight orchestrator — only inits what's needed for this page.
  */
 
-import { buildLoaderHTML, initLoader } from './loading-sub.js';
 import { initProjects } from './projects.js';
 import { initTypo, autoRefresh } from './typo.js';
 import { initCursor }   from './cursor.js';
-
-buildLoaderHTML('work');
 
 const start = async () => {
   initLenis();
   initNav();
 
-  const projectsPromise = initProjects();
-
-  await initLoader();
-  await projectsPromise;
+  await initProjects();
 
   initCursor();
   initAutoYear();

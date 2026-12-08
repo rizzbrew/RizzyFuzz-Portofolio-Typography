@@ -3,9 +3,7 @@
  * Init Lenis + Loader + section modules + nav.
  */
 
-import { buildLoaderHTML, initLoader } from './loading-sub.js';
 import { initHero, revealHero }       from './hero.js';
-import { initAbout }                   from './about.js';
 import { initSkills }                  from './skills.js';
 import { initExtras }                  from './extras.js';
 import { initChapter }                 from './chapter.js';
@@ -17,22 +15,17 @@ import { initCursor }                  from './cursor.js';
 import { initTypo }                    from './typo.js';
 import { initWhois }                   from './whois.js';
 
-buildLoaderHTML('home');
-
 document.addEventListener('DOMContentLoaded', async () => {
 
   initLenis();
   initHero();
+  requestAnimationFrame(() => revealHero());
 
-  await initLoader();
-  revealHero();
-
-  initAbout();
   initWhois();
   initSkills();
   initTimeline();
-  initExtras();
   await initCredits();
+  initExtras();
   initChapter();
   initContact();
   initFooter();
@@ -172,13 +165,12 @@ function initScrollReveal() {
 function initKeyboard() {
   const map = {
     '1': 'home',
-    '2': 'about',
-    '3': 'whois',
-    '4': 'skills',
-    '5': 'projects',
-    '6': 'fursona-gallery',
-    '7': 'web-credits',
-    '8': 'contact'
+    '2': 'whois',
+    '3': 'skills',
+    '4': 'projects',
+    '5': 'fursona-gallery',
+    '6': 'web-credits',
+    '7': 'contact'
   };
 
   document.addEventListener('keydown', e => {

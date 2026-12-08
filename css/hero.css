@@ -50,11 +50,11 @@
   }
 
   15% {
-    opacity: 0.06;
+    opacity: 0.028;
   }
 
   85% {
-    opacity: 0.06;
+    opacity: 0.028;
   }
 
   100% {
@@ -88,8 +88,8 @@
 .fw-hero-display {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(75px, 15vw, 230px);
-  line-height: 0.86;
+  font-size: clamp(96px, 18vw, 270px);
+  line-height: 0.85;
   letter-spacing: -0.045em;
   color: var(--text);
   margin: 8px 0 0;
@@ -229,9 +229,9 @@
 .fw-lanyard-scene {
   position: absolute;
   top: 0;
-  right: 5vw;
-  width: 195px;
-  height: 340px;
+  right: clamp(56px, 5vw, 76px);
+  width: 245px;
+  height: 420px;
   z-index: 3;
   pointer-events: none;
 }
@@ -263,10 +263,10 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 178px;
+  width: 226px;
   background: #0D0D14;
   border: 1px solid rgba(188, 183, 242, 0.22);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow:
     0 14px 28px rgba(0, 0, 0, 0.5),
     0 4px 8px rgba(0, 0, 0, 0.35),
@@ -309,7 +309,7 @@
 }
 
 .fw-card-body {
-  padding: 12px 14px 14px;
+  padding: 15px 16px 18px;
   text-align: left;
 }
 
@@ -318,21 +318,21 @@
   justify-content: space-between;
   align-items: baseline;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-3);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .fw-card-photo {
   width: 100%;
   aspect-ratio: 1/1;
   background: #07070B;
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .fw-card-photo img {
@@ -346,16 +346,16 @@
 .fw-card-name {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--text);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .fw-card-role {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -457,11 +457,17 @@
   }
 
   .fw-hero-display {
-    font-size: clamp(70px, 20vw, 180px);
+    font-size: clamp(74px, 16vw, 160px);
   }
 
   .fw-hero-line-italic {
+    align-self: flex-end;
     margin-right: 20px;
+  }
+
+  .fw-hero-logo-overlay {
+    left: 50%;
+    max-width: clamp(82px, 14vw, 130px);
   }
 
   .fw-hero-tagline {
@@ -476,46 +482,65 @@
   }
 
   .fw-lanyard-scene {
-    width: 150px;
-    height: 280px;
-    right: 16px;
+    width: 184px;
+    height: 340px;
+    right: 52px;
     top: 0;
   }
 
   .fw-avatar-card {
-    width: 138px;
+    width: 170px;
+  }
+
+  .fw-card-body {
+    padding: 12px 14px 14px;
+  }
+
+  .fw-card-head {
+    font-size: 8.5px;
+    margin-bottom: 10px;
   }
 
   .fw-card-photo {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .fw-card-name {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .fw-card-role {
-    font-size: 8px;
-    margin-bottom: 8px;
+    font-size: 9px;
+    margin-bottom: 0;
   }
 }
 
 @media (max-width: 768px) {
+  .fw-hero-line-italic {
+    align-self: flex-end;
+    margin-right: 12px;
+  }
+
+  .fw-hero-logo-overlay {
+    left: 50%;
+    max-width: clamp(88px, 20vw, 140px);
+  }
+
   .fw-lanyard-scene {
     position: relative;
     right: auto;
     top: auto;
-    width: 140px;
-    height: 260px;
+    width: 160px;
+    height: 280px;
     margin: -16px auto 0;
   }
 
   .fw-avatar-card {
-    width: 130px;
+    width: 148px;
   }
 
   .fw-card-name {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .fw-hero-wrap {
@@ -548,8 +573,8 @@
   }
 
   .fw-lanyard-scene {
-    width: 140px;
-    height: 260px;
+    width: 160px;
+    height: 280px;
     margin: -20px auto 0;
   }
 
@@ -604,11 +629,11 @@
 }
 
 /* ── Tablet & Medium Desktop Grid Calibration ── */
-@media (max-width: 1280px) {
+@media (max-width: 1280px) and (min-width: 901px) {
   .fw-hero-logo-overlay {
-    max-width: clamp(140px, 28vw, 320px) !important;
+    max-width: clamp(140px, 28vw, 320px);
   }
   .fw-lanyard-scene {
-    right: 3vw !important;
+    right: clamp(52px, 5vw, 68px);
   }
 }

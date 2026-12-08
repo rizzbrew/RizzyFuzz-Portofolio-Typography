@@ -1,174 +1,131 @@
 /**
- * loading-sub.js : loader for Home / Work / Gallery.
- * The pixel  (logo.png) is rebuilt from loose pixels as the page loads:
- * pixels drift in the dark, snap into place from the chin up, cyan lightning
- * pixels flicker, then the camera pushes through the wolf and an iris closes.
- * Same API as loading.js (buildLoaderHTML / initLoader).
+ * loading-sub.js : Minimal editorial curtain loader for Home / Work / Gallery.
+ * Matches the site's Fraunces + JetBrains Mono aesthetic with a fast upward wipe.
  */
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = t => 1 - Math.pow(1 - t, 3);
-const easeBack = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
-const PHRASES = ['Gathering pixels', 'Stitching the wolf', 'Adding a spark', 'Almost awake'];
-const GRID = 64;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function buildLoaderHTML() {
+const PAGES = {
+  home:    { tag: 'PORTFOLIO', title: 'Rizzy<em>Fuzz.</em>' },
+  work:    { tag: 'ARCHIVE',   title: 'Selected <em>Work.</em>' },
+  gallery: { tag: 'ARCHIVE',   title: 'Fursona <em>Gallery.</em>' },
+};
+
+export function buildLoaderHTML(page = 'home') {
   const el = document.getElementById('fw-loader');
   if (!el || el.dataset.built) return;
   el.dataset.built = '1';
-  el.innerHTML = `
-    <div class="fw-sl-bg" aria-hidden="true">
-      <div class="fw-sl-horizon"></div>
-      <div class="fw-sl-blob a"></div><div class="fw-sl-blob b"></div><div class="fw-sl-blob c"></div>
-      <div class="fw-sl-grain"></div>
-    </div>
-    <div class="fw-sl-stage" id="fw-sl-stage">
-      <div class="fw-sl-wolf">
-        <div class="fw-sl-ring" id="fw-sl-ring"></div>
-        <canvas id="fw-sl-canvas" aria-hidden="true"></canvas>
-        <p class="fw-sl-caption" id="fw-sl-caption">${PHRASES[0]}</p>
-      </div>
-    </div>
-    <div class="fw-sl-foot"><span id="fw-sl-num">0</span><small>%</small></div>
-    <div class="fw-sl-line-bar"><i id="fw-sl-fill"></i></div>`;
-}
 
-function loadParticles(src) {
-  return new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = c.height = GRID;
-      const x = c.getContext('2d', { willReadFrequently: true });
-      x.imageSmoothingEnabled = false;
-      x.drawImage(img, 0, 0, GRID, GRID);
-      const d = x.getImageData(0, 0, GRID, GRID).data;
-      const out = [];
-      for (let gy = 0; gy < GRID; gy++) {
-        for (let gx = 0; gx < GRID; gx++) {
-          const i = (gy * GRID + gx) * 4;
-          if (d[i + 3] < 140) continue;
-          const r = d[i], g = d[i + 1], b = d[i + 2];
-          const cyan = b > 150 && b - r > 70;
-          const rnd = Math.random();
-          out.push({
-            gx, gy, color: `rgb(${r},${g},${b})`, cyan,
-            delay: clamp(0.62 * (1 - gy / GRID) + 0.38 * rnd),
-            // scattered start: ring-ish cloud around the wolf
-            sx: (Math.random() * 2 - 1) * GRID * 0.95 + GRID / 2,
-            sy: (Math.random() * 2 - 1) * GRID * 0.8 + GRID / 2,
-            ph: Math.random() * 6.28, fl: Math.random(),
-          });
-        }
-      }
-      resolve(out);
-    };
-    img.onerror = () => resolve([]);
-    img.src = src;
-  });
+  const cfg = PAGES[page] || PAGES.home;
+
+  el.innerHTML = `
+    <div class="fw-ld-top">
+      <span>RIZZYFUZZ</span>
+      <span class="fw-ld-top-tag">${cfg.tag}</span>
+    </div>
+    <div class="fw-ld-center">
+      <p class="fw-ld-title" aria-hidden="true">
+        <span class="fw-ld-title-inner" id="fw-ld-word">${cfg.title}</span>
+      </p>
+    </div>
+    <div class="fw-ld-bottom-wrap">
+      <div class="fw-ld-line" aria-hidden="true">
+        <span class="fw-ld-line-fill" id="fw-ld-fill"></span>
+      </div>
+      <div class="fw-ld-bottom">
+        <span>BITUNG, ID</span>
+        <span class="fw-ld-pct" id="fw-ld-num">00</span>
+      </div>
+    </div>`;
 }
 
 export function initLoader() {
-  return new Promise(async resolve => {
+  return new Promise(async (resolve) => {
     const el = document.getElementById('fw-loader');
     if (!el) { resolve(); return; }
+
+    const reduced =
+      typeof matchMedia === 'function' &&
+      matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const word = document.getElementById('fw-ld-word');
+    const fill = document.getElementById('fw-ld-fill');
+    const numEl = document.getElementById('fw-ld-num');
     const gsap = window.gsap;
-    const $ = id => document.getElementById(id);
-    const numEl = $('fw-sl-num'), fill = $('fw-sl-fill'), stage = $('fw-sl-stage');
-    const canvas = $('fw-sl-canvas'), cap = $('fw-sl-caption'), ring = $('fw-sl-ring');
-    const ctx = canvas ? canvas.getContext('2d') : null;
 
-    const parts = await loadParticles('assets/img/logo/logo.png');
+    if (reduced) {
+      if (word) word.style.transform = 'none';
+      if (fill) fill.style.transform = 'scaleX(1)';
+      if (numEl) numEl.textContent = '100';
+      await sleep(120);
+      el.remove();
+      resolve();
+      return;
+    }
 
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let S = 0, cell = 0;
-    const fit = () => {
-      if (!canvas) return;
-      S = Math.round(Math.min(window.innerWidth * 0.72, window.innerHeight * 0.58, 520));
-      canvas.style.width = canvas.style.height = S + 'px';
-      canvas.width = canvas.height = Math.round(S * dpr);
-      cell = canvas.width / GRID;
-    };
-    fit();
-    window.addEventListener('resize', fit);
+    // Reveal editorial title cleanly
+    if (gsap && word) {
+      gsap.to(word, { y: 0, duration: 0.65, ease: 'expo.out' });
+    } else if (word) {
+      word.style.transform = 'translateY(0)';
+    }
 
-    const MIN = 2800;
-    let done = false, doneAt = 0, phrase = 0;
+    const MIN_MS = 750;
     const start = performance.now();
+    let finished = false;
+    let rafId = null;
 
-    const draw = (now, p) => {
-      if (!ctx) return;
-      const t = (now - start) / 1000;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const flash = done ? clamp(1 - (now - doneAt) / 500) : 0;
-      for (const q of parts) {
-        const k = easeOut(clamp((p - q.delay * 0.78) / 0.22));
-        const kb = clamp((p - q.delay * 0.78) / 0.22);
-        // loose pixels float, assembled ones sit still
-        const driftX = Math.sin(t * 1.3 + q.ph) * 1.4 * (1 - k);
-        const driftY = Math.cos(t * 1.1 + q.ph) * 1.4 * (1 - k);
-        const e = kb > 0 ? easeBack(kb) : 0;
-        const x = q.sx + (q.gx - q.sx) * (kb >= 1 ? 1 : (kb > 0 ? e : 0)) + driftX;
-        const y = q.sy + (q.gy - q.sy) * (kb >= 1 ? 1 : (kb > 0 ? e : 0)) + driftY;
-        let a = 0.16 + 0.84 * k;
-        if (q.cyan && done) a = 0.55 + 0.45 * Math.sin(t * 40 + q.fl * 9) * flash + 0.45 * (1 - flash);
-        ctx.globalAlpha = clamp(a);
-        ctx.fillStyle = q.color;
-        const sz = cell * (1 + 0.5 * (1 - k)); // loose pixels a bit bigger/softer
-        ctx.fillRect(x * cell, y * cell, sz + 0.6, sz + 0.6);
-        if (q.cyan && k >= 1) {
-          // pulsing glow on lightning pixels once placed
-          ctx.globalAlpha = 0.22 + 0.2 * Math.sin(t * 6 + q.fl * 6) + flash * 0.5;
-          ctx.fillRect((q.gx - 0.6) * cell, (q.gy - 0.6) * cell, cell * 2.2, cell * 2.2);
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
+    const tick = (now) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / MIN_MS);
+      const pct = finished ? 100 : Math.min(92, Math.floor((1 - Math.pow(1 - t, 2.4)) * 92));
 
-    const tick = now => {
-      const el_ = now - start;
-      const tt = Math.min(1, el_ / MIN);
-      const v = done ? 100 : Math.min(92, (1 - Math.pow(1 - tt, 2.2)) * 92);
-      const p = v / 100;
-      if (numEl) numEl.textContent = Math.floor(v);
-      if (fill) fill.style.transform = `scaleX(${p})`;
-      const ph = Math.min(PHRASES.length - 1, Math.floor(p * PHRASES.length));
-      if (ph !== phrase && cap) {
-        phrase = ph; cap.textContent = PHRASES[ph];
-        cap.classList.remove('is-in'); void cap.offsetWidth; cap.classList.add('is-in');
+      if (numEl) numEl.textContent = String(pct).padStart(2, '0');
+      if (fill) fill.style.transform = `scaleX(${pct / 100})`;
+
+      if (!finished) {
+        rafId = requestAnimationFrame(tick);
       }
-      // camera drift: slow, never still
-      if (stage && !stage.dataset.exit) stage.style.transform = `scale(${(1 + el_ / 1000 * 0.02).toFixed(4)})`;
-      draw(now, p);
-      if (!stage || !stage.dataset.stop) requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
 
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    const imgs = Promise.all([...document.querySelectorAll('img[src]:not([loading="lazy"])')].map(i =>
-      i.complete ? 1 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
-    await Promise.all([Promise.race([Promise.all([fonts, imgs]), sleep(4000)]), sleep(MIN)]);
+    const imgs = Promise.all(
+      [...document.querySelectorAll('img[src]:not([loading="lazy"])')].map((img) =>
+        img.complete
+          ? 1
+          : new Promise((r) => {
+              img.addEventListener('load', r, { once: true });
+              img.addEventListener('error', r, { once: true });
+            })
+      )
+    );
 
-    done = true; doneAt = performance.now();
+    await Promise.all([
+      Promise.race([Promise.all([fonts, imgs]), sleep(1600)]),
+      sleep(MIN_MS),
+    ]);
+
+    finished = true;
+    cancelAnimationFrame(rafId);
     if (numEl) numEl.textContent = '100';
     if (fill) fill.style.transform = 'scaleX(1)';
-    if (cap) { cap.textContent = 'Awake'; cap.classList.remove('is-in'); void cap.offsetWidth; cap.classList.add('is-in'); }
-    if (ring) ring.classList.add('is-go');
-    await sleep(750);
 
-    // exit: camera pushes through the wolf, iris closes on the page
-    if (stage) stage.dataset.exit = '1';
-    if (gsap && stage) {
-      const tl = gsap.timeline();
-      tl.to(stage, { scale: 12, duration: 0.95, ease: 'power3.in' })
-        .to(el, { clipPath: 'circle(0% at 50% 46%)', duration: 0.7, ease: 'power3.inOut' }, '<0.3');
-      await tl.then();
+    await sleep(140);
+
+    // Upward curtain wipe matching .fw-nav-overlay
+    if (gsap) {
+      await gsap.to(el, {
+        yPercent: -100,
+        duration: 0.62,
+        ease: 'power4.inOut',
+      });
     } else {
-      await sleep(300);
+      el.style.transition = 'opacity 0.25s ease';
+      el.style.opacity = '0';
+      await sleep(250);
     }
-    if (stage) stage.dataset.stop = '1';
-    window.removeEventListener('resize', fit);
+
     el.remove();
     resolve();
   });

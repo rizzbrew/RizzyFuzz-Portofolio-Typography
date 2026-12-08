@@ -1,8 +1,8 @@
 /**
  * extras.js : Stats & Now Snapshot
  *
- * - Stats: count-up of numeric values on enter.
- * - Now:   stagger reveal of snapshot list items + left panel slide.
+ * - Stats: scrubbed scroll up/down reveal of .fw-stat-content (keeping grid borders static) + count-up.
+ * - Now:   scrubbed scroll up/down reveal of snapshot list items + left panel slide.
  */
 
 export function initExtras() {
@@ -16,21 +16,21 @@ function initStats() {
   const sec  = document.getElementById('stats');
   if (!sec) return;
 
-  const heading = sec.querySelector('.fw-stats-heading');
-  const stats   = sec.querySelectorAll('.fw-stat');
-  const nums    = sec.querySelectorAll('.fw-stat-value-num');
+  const heading  = sec.querySelector('.fw-stats-heading');
+  const contents = sec.querySelectorAll('.fw-stat-content');
+  const nums     = sec.querySelectorAll('.fw-stat-value-num');
 
   if (!gsap || !ST) {
     if (heading) heading.style.opacity = 1;
-    stats.forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
+    contents.forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
     nums.forEach((el) => { el.textContent = el.dataset.target || '0'; });
     return;
   }
 
   gsap.registerPlugin(ST);
 
-  gsap.set(stats, { opacity: 0, y: 40 });
-  gsap.to(stats, {
+  gsap.set(contents, { opacity: 0, y: 40 });
+  gsap.to(contents, {
     opacity: 1,
     y: 0,
     stagger: 0.12,

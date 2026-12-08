@@ -4,25 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="404 — Page Not Found · RizzyFuzz">
+  <meta name="description" content="404 - Page Not Found · RizzyFuzz">
   <meta name="author" content="RizzyFuzz">
-  <title>404 — Page Not Found ✦ RizzyFuzz</title>
+  <title>404 - Page Not Found · RizzyFuzz</title>
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <!-- GSAP -->
+  <!-- GSAP + Lenis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/whois.css">
+  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/cursor.css">
   <link rel="stylesheet" href="css/typo.css">
   <link rel="stylesheet" href="css/404.css">
@@ -30,77 +33,191 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body class="fw-404-body">
+<body>
 
-  <!-- Ambient Depth & Grid Background -->
-  <div class="fw-404-bg" aria-hidden="true">
-    <div class="fw-404-grid-lines"></div>
-    <div class="fw-404-glow-1"></div>
-    <div class="fw-404-glow-2"></div>
-    <div class="fw-404-ghost-text">DISCONNECTED</div>
-  </div>
-
-  <!-- Header -->
-  <header class="fw-404-header">
-    <a href="index.html" class="fw-404-logo" aria-label="RizzyFuzz Home">
-      <img src="assets/img/logo/logo.png" alt="RizzyFuzz" />
+  <!-- NAV : logo + menu button -->
+  <header class="fw-nav" id="navbar">
+    <a href="index.html" class="fw-nav-logo">
+      <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-nav-logo-img" />
     </a>
-    <div class="fw-404-status">
-      <span class="fw-404-status-dot" aria-hidden="true"></span>
-      <span>Status · 404_Lost</span>
-    </div>
+    <button type="button" class="fw-nav-menu" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-overlay"
+      aria-label="Menu">
+      <span class="fw-nav-hamburger" aria-hidden="true">
+        <span class="fw-nav-hamburger-line"></span>
+        <span class="fw-nav-hamburger-line"></span>
+        <span class="fw-nav-hamburger-line"></span>
+      </span>
+    </button>
   </header>
 
-  <!-- Main Motion Graphic Stage -->
-  <main class="fw-404-stage">
-    
-    <div class="fw-404-num-wrap" aria-label="404">
-      <h1 class="fw-404-num">
-        <span>4</span>
-        <span>0</span>
-        <span>4</span>
+  <!-- FULLSCREEN MENU OVERLAY -->
+  <div class="fw-nav-overlay" id="nav-overlay" aria-hidden="true">
+    <nav class="fw-nav-overlay-inner" aria-label="Primary">
+      <div class="fw-nav-overlay-main">
+        <ol class="fw-nav-overlay-list">
+          <li><a href="index.html#home"><span class="fw-nav-num">01</span><span class="fw-nav-text">Home</span></a></li>
+          <li><a href="index.html#whois"><span class="fw-nav-num">02</span><span class="fw-nav-text">About</span></a></li>
+          <li><a href="index.html#skills"><span class="fw-nav-num">03</span><span class="fw-nav-text">Skills</span></a></li>
+          <li><a href="projects.html"><span class="fw-nav-num">04</span><span class="fw-nav-text">Work</span></a></li>
+          <li><a href="gallery.html"><span class="fw-nav-num">05</span><span class="fw-nav-text">Gallery</span></a></li>
+          <li><a href="index.html#web-credits"><span class="fw-nav-num">06</span><span class="fw-nav-text">Credits</span></a></li>
+          <li><a href="index.html#contact"><span class="fw-nav-num">07</span><span class="fw-nav-text">Contact</span></a></li>
+        </ol>
+      </div>
+
+      <div class="fw-nav-overlay-foot">
+        <span>Indonesia</span>
+        <span>&copy; <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO 404 (matching index.html home hero) -->
+  <section id="not-found" class="fw-hero-section fw-404-hero">
+    <div class="fw-hero-bg-text" aria-hidden="true">NOT FOUND</div>
+    <div class="fw-hero-wrap">
+
+      <div class="fw-hero-top">
+        <span class="fw-hero-meta">ERROR 404</span>
+        <span class="fw-hero-meta" id="fw-404-path">BITUNG</span>
+      </div>
+
+      <h1 class="fw-hero-display" aria-label="404 LOST">
+        <span class="fw-hero-line">404</span>
+        <span class="fw-hero-line fw-hero-line-italic">LOST.</span>
+        <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-hero-logo-overlay" />
       </h1>
+
+      <div class="fw-hero-tagline">
+        <span class="fw-hero-role">Wrong turn, or an old link.</span>
+        <p class="fw-hero-sub">
+          THIS PAGE DOES NOT EXIST OR HAS BEEN MOVED
+        </p>
+      </div>
+
+      <div class="fw-404-actions">
+        <a class="fw-whois-btn fw-whois-btn--primary" href="index.html">
+          <span>Back to Home</span><span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="fw-hero-bottom">
+        <div class="fw-hero-status">
+          Everything else is online
+        </div>
+        <div class="fw-hero-scroll" aria-hidden="true">
+          <span>WHERE TO NEXT</span>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-    <h2 class="fw-404-lead">
-      Looks like you've drifted into the <em>void.</em>
-    </h2>
+  <!-- DIRECTORY (matching contact channels editorial style) -->
+  <section class="fw-404-routes" aria-label="Available pages">
+    <div class="fw-404-routes-inner">
+      <div class="fw-contact-meta">
+        <span class="fw-contact-meta-num">00</span>
+        <span class="fw-contact-meta-label">Directory</span>
+      </div>
 
-    <p class="fw-404-desc">
-      The coordinates you requested do not exist in this realm or have been refactored into oblivion.
-    </p>
+      <p class="fw-404-routes-intro">
+        The link you opened isn't here anymore, but the rest of the site is right below.
+      </p>
 
-    <div class="fw-404-chips">
-      <div class="fw-404-chip">SIGNAL: <span>OFFLINE</span></div>
-      <div class="fw-404-chip">DESTINATION: <span>UNDEFINED</span></div>
-      <div class="fw-404-chip">NODE: <span>BITUNG_ID</span></div>
+      <ul class="fw-contact-channels">
+        <li>
+          <a class="fw-contact-row" href="index.html">
+            <span class="fw-contact-row-num">01</span>
+            <span class="fw-contact-row-label">Home</span>
+            <span class="fw-contact-row-value">Overview &amp; About</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="projects.html">
+            <span class="fw-contact-row-num">02</span>
+            <span class="fw-contact-row-label">Work</span>
+            <span class="fw-contact-row-value">Selected Projects</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="gallery.html">
+            <span class="fw-contact-row-num">03</span>
+            <span class="fw-contact-row-label">Gallery</span>
+            <span class="fw-contact-row-value">Fursona Artworks</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="fw-contact-row" href="index.html#contact">
+            <span class="fw-contact-row-num">04</span>
+            <span class="fw-contact-row-label">Contact</span>
+            <span class="fw-contact-row-value">Say Hello</span>
+            <span class="fw-contact-row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
     </div>
+  </section>
 
-    <div class="fw-404-actions">
-      <a href="index.html" class="fw-404-btn fw-404-btn--primary">
-        <span>Back to Home</span>
-        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      <a href="projects.html" class="fw-404-btn">
-        <span>View Work</span>
-        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      </a>
-      <a href="gallery.html" class="fw-404-btn">
-        <span>Art Gallery</span>
-        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      </a>
+  <!-- FOOTER (identical to home, projects & gallery) -->
+  <footer class="fw-footer" id="footer">
+    <div class="fw-footer-inner">
+      <div class="fw-footer-grid">
+        <div class="fw-footer-left">
+          <a href="index.html" class="fw-footer-logo">
+            <img src="assets/img/logo/logo.png" alt="RizzyFuzz" class="fw-footer-logo-img" />
+          </a>
+          <div class="fw-footer-tagline">
+            PRODUCED BY <span class="fw-footer-tagline-emphasis">ENTHUSIAST</span>
+          </div>
+          <p class="fw-footer-desc">
+            Crafting websites and digital tools from Bitung, North Sulawesi.
+          </p>
+          <div class="fw-footer-social-section">
+            <span class="fw-footer-social-label">CONNECT WITH US</span>
+            <div class="fw-footer-social-icons">
+              <a href="mailto:rizzowohq@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              <a href="https://github.com/rizzbrew" target="_blank" rel="noopener" aria-label="GitHub"><i
+                  class="fab fa-github"></i></a>
+              <a href="https://www.instagram.com/rizzbrew_/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                  class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/6289505648501" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                  class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="fw-footer-col" aria-label="Sitemap">
+          <span class="fw-footer-col-title">SITEMAP</span>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#whois">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="projects.html">Work</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="index.html#web-credits">Credits</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="fw-footer-col">
+          <span class="fw-footer-col-title">CONNECT</span>
+          <a href="mailto:rizzowohq@gmail.com">Email</a>
+          <a href="https://github.com/rizzbrew" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/rizzbrew_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/6289505648501" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="fw-footer-bottom-row">
+        <span>&copy; <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
+        <span>Built In <strong>Indonesia</strong></span>
+      </div>
     </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="fw-404-footer">
-    <span>© <span class="fw-dynamic-year">2026</span> RizzyFuzz</span>
-    <span>Editorial Kinetic Engine · Bang Motion</span>
   </footer>
 
   <script type="module" src="js/404.js"></script>
 </body>
 
 </html>
-

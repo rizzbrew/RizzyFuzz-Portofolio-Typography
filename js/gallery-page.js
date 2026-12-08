@@ -3,21 +3,15 @@
  * Lightweight orchestrator — only inits what's needed for this page.
  */
 
-import { buildLoaderHTML, initLoader } from './loading-sub.js';
 import { initGallery } from './gallery.js';
 import { initTypo, autoRefresh } from './typo.js';
 import { initCursor }  from './cursor.js';
-
-buildLoaderHTML('gallery');
 
 const start = async () => {
   initLenis();
   initNav();
 
-  const galleryPromise = initGallery();
-
-  await initLoader();
-  await galleryPromise;
+  await initGallery();
 
   initCursor();
   initAutoYear();

@@ -1,136 +1,122 @@
 /**
- * 404.js : Kinetic Page Not Found Motion
- * Built upon bang-motion techniques:
- * - Dynamic letter staggers with directional motion
- * - Ambient camera & mouse parallax tilt
- * - Micro kinetic pulses for constant life
+ * 404.js : Matches index.html hero & navigation behavior
+ * - Initializes Lenis, Nav overlay, Cursor, and dynamic year
+ * - Reveals 404 display with typo.js kinetic splitChars + weightField
+ * - Displays requested path and wires Back button
  */
 
+import { splitChars, revealChars, weightField } from './typo.js';
 import { initCursor } from './cursor.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+const start = () => {
+  initLenis();
+  initNav();
+  initRequestedPath();
+  initHero404();
   initCursor();
-  initBangMotion();
-  initParallax();
   initAutoYear();
-});
+};
 
-function initBangMotion() {
-  const gsap = window.gsap;
-  if (!gsap) return;
-
-  const numChars = document.querySelectorAll('.fw-404-num span');
-  const lead     = document.querySelector('.fw-404-lead');
-  const desc     = document.querySelector('.fw-404-desc');
-  const chips    = document.querySelectorAll('.fw-404-chip');
-  const buttons  = document.querySelectorAll('.fw-404-btn');
-  const glow1    = document.querySelector('.fw-404-glow-1');
-  const glow2    = document.querySelector('.fw-404-glow-2');
-
-  // Initial setup
-  gsap.set(numChars, { opacity: 0, y: 100, scale: 0.8, rotateX: -40 });
-  gsap.set([lead, desc], { opacity: 0, y: 28 });
-  gsap.set(chips, { opacity: 0, scale: 0.9, y: 14 });
-  gsap.set(buttons, { opacity: 0, y: 22, scale: 0.96 });
-  if (glow1) gsap.set(glow1, { scale: 0.6, opacity: 0 });
-
-  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-
-  // 1. Background glow expands
-  if (glow1) {
-    tl.to(glow1, { scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out' }, 0);
-  }
-
-  // 2. Kinetic "404" digits slam in with explosive stagger
-  tl.to(numChars, {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    rotateX: 0,
-    duration: 1.2,
-    stagger: 0.12,
-    ease: 'expo.out'
-  }, 0.15);
-
-  // 3. Editorial headline & description glide in
-  tl.to(lead, {
-    opacity: 1,
-    y: 0,
-    duration: 0.9,
-    ease: 'power3.out'
-  }, '-=0.6')
-  .to(desc, {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out'
-  }, '-=0.5');
-
-  // 4. Meta chips and Action buttons spring in
-  tl.to(chips, {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    duration: 0.6,
-    stagger: 0.08,
-    ease: 'back.out(1.6)'
-  }, '-=0.4')
-  .to(buttons, {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    duration: 0.7,
-    stagger: 0.1,
-    ease: 'back.out(1.4)'
-  }, '-=0.3');
-
-  // 5. Continuous subtle floating ambient pulse
-  if (glow1 && glow2) {
-    gsap.to([glow1, glow2], {
-      scale: 1.15,
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
-  }
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', start);
+} else {
+  start();
 }
 
-function initParallax() {
-  const stage = document.querySelector('.fw-404-stage');
-  const ghost = document.querySelector('.fw-404-ghost-text');
-  if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function initHero404() {
+  const hero = document.getElementById('not-found');
+  const display = document.querySelector('.fw-hero-display');
+  const lines = Array.from(document.querySelectorAll('.fw-hero-line'));
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let currentX = 0;
-  let currentY = 0;
+  lines.forEach((l) => splitChars(l));
 
-  window.addEventListener('mousemove', (e) => {
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    mouseX = (e.clientX - cx) / cx;
-    mouseY = (e.clientY - cy) / cy;
-  }, { passive: true });
+  requestAnimationFrame(() => {
+    if (hero) hero.classList.add('is-ready');
 
-  const loop = () => {
-    currentX += (mouseX - currentX) * 0.08;
-    currentY += (mouseY - currentY) * 0.08;
-
-    stage.style.transform = `translate3d(${currentX * 14}px, ${currentY * 14}px, 0)`;
-    if (ghost) {
-      ghost.style.transform = `translate(-50%, -50%) translate3d(${currentX * -28}px, ${currentY * -28}px, 0)`;
+    if (display && lines.length) {
+      revealChars(lines, {
+        mode: 'up',
+        dur: 1.05,
+        stagger: 0.055,
+        lineGap: 0.2,
+        delay: 0.08,
+        blurEl: lines,
+        onDone: () => weightField(display, lines, { radius: 300, boost: 360 }),
+      });
     }
+  });
+}
 
-    requestAnimationFrame(loop);
+function initRequestedPath() {
+  const pathEl = document.getElementById('fw-404-path');
+  if (!pathEl) return;
+
+  const rawPath = window.location.pathname || '/';
+  const displayPath = rawPath === '/404.html' ? 'NOT FOUND' : rawPath.toUpperCase();
+  pathEl.textContent = displayPath;
+  pathEl.title = rawPath;
+}
+
+function initLenis() {
+  if (typeof Lenis === 'undefined' || typeof gsap === 'undefined') return;
+
+  const lenis = new Lenis({
+    duration: 1.5,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.6,
+  });
+
+  if (window.ScrollTrigger) {
+    lenis.on('scroll', () => window.ScrollTrigger.update());
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  window.__lenis = lenis;
+}
+
+function initNav() {
+  const trigger = document.getElementById('nav-menu-btn');
+  const overlay = document.getElementById('nav-overlay');
+  if (!trigger || !overlay) return;
+
+  const close = () => {
+    overlay.classList.remove('is-open');
+    trigger.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    overlay.setAttribute('aria-hidden', 'true');
   };
-  requestAnimationFrame(loop);
+  const open = () => {
+    overlay.classList.add('is-open');
+    trigger.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    overlay.setAttribute('aria-hidden', 'false');
+  };
+
+  trigger.addEventListener('click', () => {
+    overlay.classList.contains('is-open') ? close() : open();
+  });
+
+  overlay.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => close());
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+  });
 }
 
 function initAutoYear() {
   const currentYear = new Date().getFullYear();
-  document.querySelectorAll('.fw-dynamic-year').forEach(el => {
+  document.querySelectorAll('.fw-dynamic-year').forEach((el) => {
     el.textContent = currentYear;
   });
 }
-

@@ -1,32 +1,51 @@
 [
   {
-    "title": "Coming Soon I",
-    "desc": "Something new is on the way. Stay tuned for upcoming updates.",
-    "tags": ["Future", "Next Projects"],
-    "url": "#",
-    "thumb": "assets/img/projects/comingsoon.png",
-    "bg": "assets/img/projects/comingsoon.png",
+    "title": "Karl Socket Whatsapp Bot",
+    "desc": "Lightweight Whatsapp Bot, Build With Bun, SQlite, And Baileys.",
+    "tags": [
+      "Bun",
+      "Baileys",
+      "SQLite"
+    ],
+    "url": "https://whatsapp.com/channel/0029VbCBvi7DDmFO7a8EcM2f",
+    "thumb": "assets/img/projects/karlsocket.jpg",
+    "bg": "assets/img/projects/karlsocket.jpg",
     "thumbFit": "cover",
-    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+    "cta": {
+      "icon": "fab fa-whatsapp",
+      "label": "Whatsapp Channel"
+    }
   },
   {
     "title": "Coming Soon II",
     "desc": "An exciting new development is currently in the works.",
-    "tags": ["Future", "Development"],
+    "tags": [
+      "Future",
+      "Development"
+    ],
     "url": "#",
-    "thumb": "assets/img/projects/comingsoon.png",
-    "bg": "assets/img/projects/comingsoon.png",
+    "thumb": "assets/img/projects/comingsoon.jpg",
+    "bg": "assets/img/projects/comingsoon.jpg",
     "thumbFit": "cover",
-    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+    "cta": {
+      "icon": "fas fa-clock",
+      "label": "Stay Tuned"
+    }
   },
   {
     "title": "Coming Soon III",
     "desc": "More details will be shared soon. Prepare for something special.",
-    "tags": ["Future", "Design"],
+    "tags": [
+      "Future",
+      "Design"
+    ],
     "url": "#",
-    "thumb": "assets/img/projects/comingsoon.png",
-    "bg": "assets/img/projects/comingsoon.png",
+    "thumb": "assets/img/projects/comingsoon.jpg",
+    "bg": "assets/img/projects/comingsoon.jpg",
     "thumbFit": "cover",
-    "cta": { "icon": "fas fa-clock", "label": "Stay Tuned" }
+    "cta": {
+      "icon": "fas fa-clock",
+      "label": "Stay Tuned"
+    }
   }
 ]
